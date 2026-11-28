@@ -1,3 +1,4 @@
+#pragma once
 #include "../default.hpp"
 
 template <typename T, typename cmp = less<T>>

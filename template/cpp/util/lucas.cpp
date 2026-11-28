@@ -1,5 +1,5 @@
+#pragma once
 #include "../default.hpp"
-
 #include "modint.cpp"
 
 const i32 MOD = 10'007; // O(MOD) 전처리 필요하므로 MOD가 크면 안된다.

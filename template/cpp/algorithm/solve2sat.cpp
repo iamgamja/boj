@@ -1,5 +1,5 @@
+#pragma once
 #include "../default.hpp"
-
 #include "getscc.cpp"
 
 using var2SAT = pair<i32, bool>;

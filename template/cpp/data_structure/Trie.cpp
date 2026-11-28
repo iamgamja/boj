@@ -1,3 +1,4 @@
+#pragma once
 #include "../default.hpp"
 
 template<char base = 'a', i32 L = 26>

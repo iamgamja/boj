@@ -1,3 +1,4 @@
+#pragma once
 #include "../default.hpp"
 
 VVI getscc(const VVI &G, i32 V) {
