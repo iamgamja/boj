@@ -9,6 +9,10 @@ class Line {
   Line() {}
   Line(Point A, Point B): A(A), V(B-A) {}
   
+  friend ostream& operator<<(ostream &os, const Line &l) {
+    return os << "Line(" << l.A << ", " << (l.A+l.V) << ")";
+  }
+
   bool include(const Point P) const {
     return (P-A) / V == 0;
   }
