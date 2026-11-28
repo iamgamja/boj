@@ -1,43 +1,51 @@
 #pragma once
 #include "../default.hpp"
 
+template <typename T=i64>
 class Point {
   public:
-  i64 x, y;
+  T x, y;
 
   Point(): x(0), y(0) {}
-  Point(i64 x, i64 y): x(x), y(y) {}
+  Point(T x, T y): x(x), y(y) {}
 
-  friend istream& operator>>(istream &is, Point &p) {
-    return is >> p.x >> p.y;
-  }
-
-  friend ostream& operator<<(ostream &os, const Point &p) {
-    return os << "(" << p.x << ", " << p.y << ")";
+  friend istream& operator>>(istream &is, Point &P) {
+    return is >> P.x >> P.y;
   }
 
-  Point operator+(const Point &o) const {
-    return Point(x+o.x, y+o.y);
+  friend ostream& operator<<(ostream &os, const Point &P) {
+    return os << "(" << P.x << ", " << P.y << ")";
   }
-  Point operator-(const Point &o) const {
-    return Point(x-o.x, y-o.y);
+
+  Point<T> operator+(const Point<T> &o) const {
+    return Point<T>(x+o.x, y+o.y);
   }
-  Point operator-() const {
-    return Point(-x, -y);
+  Point<T> operator-(const Point<T> &o) const {
+    return Point<T>(x-o.x, y-o.y);
+  }
+  Point<T> operator-() const {
+    return Point<T>(-x, -y);
   }
   /** 내적 */
-  i64 operator*(const Point &o) const {
+  T operator*(const Point<T> &o) const {
     return x*o.x + y*o.y;
   }
   /** 외적 */
-  i64 operator/(const Point &o) const {
+  T operator/(const Point<T> &o) const {
     return x*o.y - y*o.x;
   }
 
-  auto operator<=>(const Point &o) const {
+  auto operator<=>(const Point<T> &o) const {
     return (x <=> o.x) != 0 ? (x <=> o.x) : (y <=> o.y);
   }
-  bool operator==(const Point &o) const {
-    return x == o.x && y == o.y;
+  bool operator==(const Point<T> &o) const {
+    return ((*this) <=> o) == 0;
   }
 };
+
+using fPoint = Point<f64>;
+
+template<typename T>
+bool operator&(const Point<T>& A, const Point<T>& B) {
+  return A == B;
+}

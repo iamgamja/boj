@@ -2,22 +2,32 @@
 #include "../default.hpp"
 #include "./Point.cpp"
 
+template <typename T=i64>
 class Line {
   public:
-  Point A, V;
+  Point<T> A, B, V;
 
   Line() {}
-  Line(Point A, Point B): A(A), V(B-A) {}
+  Line(Point<T> A, Point<T> B): A(A), B(B), V(B-A) {}
   
-  friend ostream& operator<<(ostream &os, const Line &l) {
-    return os << "Line(" << l.A << ", " << (l.A+l.V) << ")";
+  friend ostream& operator<<(ostream &os, const Line<T> &L) {
+    return os << "Line(" << L.A << "," << L.B << ")";
   }
 
-  bool include(const Point P) const {
-    return (P-A) / V == 0;
-  }
-
-  bool operator==(const Line &o) const {
-    return o.include(A) && V / o.V == 0;
+  bool operator==(const Line<T> &o) const {
+    return (A-o.A) / V == 0 && V / o.V == 0;
   }
 };
+
+template<typename T>
+bool operator&(const Line<T>& L, const Point<T>& P) {
+  return (P - L.A) / L.V == 0;
+}
+template<typename T>
+bool operator&(const Point<T>& P, const Line<T>& L) {
+  return L & P;
+}
+template<typename T>
+bool operator&(const Line<T>& L1, const Line<T>& L2) {
+  return L1 == L2 || L1.V / L2.V != 0;
+}
